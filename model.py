@@ -1,18 +1,17 @@
 
-
-NU = 0.05
-
 import torch 
 from torch import nn
 from torch.func import jvp
+
+
+NU = 0.05
 
 class Net(nn.Module):
 
     def __init__(self, n = 128, width = 256, depth = 4):
 
-        super().__init()
-        layers = []
-        size = n + 1
+        super().__init__()
+        layers, size = [], n + 1
 
         for _ in range(depth):
             layers += [nn.Linear(size, width), nn.GELU()]
