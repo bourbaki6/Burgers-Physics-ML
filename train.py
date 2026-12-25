@@ -5,7 +5,7 @@ Training 3 variants for several data budgets and seeds
 
 data -> only data loss
 physics -> data loss + PDE residual on the labelled initial cond.
-
+physics_extra -> data loss + PDE res on fresh unlabelled init conditions
 """
 
 import argparse
@@ -100,4 +100,3 @@ if __name__ == "__main__":
 
 
             
-
