@@ -27,3 +27,13 @@ def make(name, count, seed, times = TIMES, **ic_args):
     u = solve(u0, times)[..., :: N_SOLVE // N]
     np.savez_compressed(f"data/{name}.npz", u = u.astype(np.float32), t = times.astype(np.float32))
     print(f"{name: 10s} {u.shape}")
+
+if __name__ == "__main__":
+
+    Path("data").mkdir(exist_ok = True)
+    make("train", 1000, seed = 0)
+    make("val", 100, seed = 1)
+    make("test", 200, seed = 2)
+    make("high_freq", 200, seed = 3, modes = (5, 8)) #---unseen---#
+    make("large_amp", 200, seed = 4, amplitude = (1.5, 2.0)) #---unseen---#
+    make("long_time", 200, seed = 2, times = LONG_TIMES)
