@@ -45,15 +45,19 @@ def cole_hopf(u0, t, nu = NU):
     n = len(u0)
     k = np.arange(n // 2 + 1)
     u_hat = np.fft.rfft(u0)
+
     integral_hat = np.zeros_like(u_hat)
     integral_hat[1:] = u_hat[1:] / (1j * k[1:])
+    
     phi = np.exp(-np.fft.irfft(integral_hat, n) / (2 * nu))
     phi_hat = np.fft.rfft(phi) * np.exp(-nu * k**2 * t)
     return -2 * nu * np.fft.irfft(1j * k * phi_hat, n) / np.fft.irfft(phi_hat, n)
 
 
 if __name__ == "__main__":
+
     x = grid(256)
+    
     for name, u0 in [("sin(x)", np.sin(x)), ("mixed", np.sin(x) + 0.5 * np.cos(3 * x))]:
         for t in (0.5, 1.0, 2.0):
             numeric = solve(u0[None], [0.0, t])[0, -1]
