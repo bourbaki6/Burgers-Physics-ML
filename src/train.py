@@ -1,6 +1,5 @@
 
 """
-
 Training 3 variants for several data budgets and seeds
 
 data -> only data loss
@@ -13,8 +12,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from dataset import N_SOLVE, N, random_ics
-from model import Net, residual
+from src.dataset import N_SOLVE, N, random_ics
+from src.model import Net, residual
 
 VARIANTS = ["data", "physics","physics_extra"]
 BUDGETS = [50, 200, 1000]
