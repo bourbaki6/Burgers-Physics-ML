@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 
-from src.solver import grid, solve
+from solver import grid, solve
 
 N_SOLVE, N = 256, 128
 TIMES = np.linspace(0, 1, 21)

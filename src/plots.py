@@ -7,9 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from model import Net
-from solver import grid, solve
-from train import BUDGETS, SEEDS, VARIANTS, load, predict
+from src.model import Net
+from src.solver import grid, solve
+from src.train import BUDGETS, SEEDS, VARIANTS, load, predict
 
 BUDGET = 200                       
 NAMES = {"data": "Data only", "physics": "Physics (labelled)",
