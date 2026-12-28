@@ -64,17 +64,3 @@ Full tables, including composition, symmetry and invariant tests, are in
 - For `physics` with 50 trajectories, the best λ was the largest one tried.
 - The unlabelled inputs come from the same family as the training inputs.
 
-## Figure captions
-
-**solution.** Reference solution, prediction and absolute error for the first
-in-distribution test sample. Physics (unlabelled), 200 trajectories, seed 0.
-
-**error_maps.** Absolute error over (x, t) for the first sample of each test set.
-200 trajectories, seed 0. Each column has its own colour scale. The dashed line
-marks the end of the training time range.
-
-**error_vs_time.** Relative L2 error averaged over 200 test samples and 3 seeds,
-for models trained on 200 trajectories.
-
-**data_budget.** Relative L2 error against the number of training trajectories,
-mean of 3 seeds.
